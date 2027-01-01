@@ -1,0 +1,50 @@
+---
+import { getTranslations } from '../i18n/ui';
+import site from '../data/site.json';
+
+interface Props { lang: string; }
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const portfolios = site.portfolios || [];
+---
+<div class="modal" id="portfolioModal">
+  <div class="modal-box">
+    <h3>{t.portfolio.title}</h3>
+    {portfolios.length === 0 ? (
+      <>
+        <p>{t.portfolio.noPdf}</p>
+        <div class="admin-hint">{t.portfolio.hint}</div>
+      </>
+    ) : (
+      <>
+        <p>{t.portfolio.choose}</p>
+        {portfolios.map(p => (
+          <a class="portfolio-item" href={`/portfolio/${p.file}`} target="_blank" rel="noopener">
+            <div class="icon">📄</div>
+            <div class="info">
+              <div class="title">
+                {p.title}
+                {p.tag && <span class="badge">{p.tag}</span>}
+              </div>
+            </div>
+            <div class="arrow">→</div>
+          </a>
+        ))}
+      </>
+    )}
+    <div style="margin-top:20px;text-align:right;">
+      <button class="btn btn-ghost" type="button" id="closePortfolio">{t.portfolio.close}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const openBtn = document.getElementById('openPortfolio');
+  const modal = document.getElementById('portfolioModal');
+  const closeBtn = document.getElementById('closePortfolio');
+  openBtn?.addEventListener('click', () => modal?.classList.add('active'));
+  closeBtn?.addEventListener('click', () => modal?.classList.remove('active'));
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('active');
+  });
+</script>

@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Effects from '../../../components/Effects.astro';
+import PortfolioModal from '../../../components/PortfolioModal.astro';
+import AdminModal from '../../../components/AdminModal.astro';
+import site from '../../../data/site.json';
+import { languages, getTranslations } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const t = getTranslations(lang);
+const allPosts = await getCollection('blog');
+const posts = allPosts
+  .filter(p => p.slug.startsWith(lang + '/'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout lang={lang} title={`${t.blog.title} — ${site.brand.name}`}>
+  <div data-brand={site.brand.logoText} style={`--accent: ${site.brand.accent}`}>
+    <Effects />
+    <Header lang={lang} />
+    <section style="padding-top:160px;">
+      <div class="section-label">{t.blog.title}</div>
+      <h2>{t.blog.title}</h2>
+      {posts.length === 0 ? (
+        <p style="color:var(--muted);">{t.blog.noPosts}</p>
+      ) : (
+        <div class="blog-list">
+          {posts.map(post => {
+            const slug = post.slug.split('/').slice(1).join('/');
+            return (
+              <a class="blog-card" href={`/${lang}/blog/${slug}/`}>
+                {post.data.heroImage && (
+                  <div class="blog-card-image">
+                    <img src={post.data.heroImage} alt={post.data.title} />
+                  </div>
+                )}
+                <div>
+                  <div class="blog-card-meta">
+                    {new Date(post.data.pubDate).toLocaleDateString()}
+                  </div>
+                  <h3>{post.data.title}</h3>
+                  <p>{post.data.description}</p>
+                  <span class="read-more">{t.blog.readMore} →</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </section>
+    <Footer lang={lang} />
+    <PortfolioModal lang={lang} />
+    <AdminModal lang={lang} />
+  </div>
+</BaseLayout>

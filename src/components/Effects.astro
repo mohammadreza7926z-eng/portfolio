@@ -1,0 +1,59 @@
+<div id="loader">
+  <div class="loader-brand" id="loaderBrand"></div>
+  <div class="loader-line"></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+
+<script>
+  // Loader — only show once per session
+  const brand = document.documentElement.dataset.brand || 'ARQ';
+  const loader = document.getElementById('loader');
+  if (loader) {
+    if (sessionStorage.getItem('loaderShown')) {
+      loader.classList.add('hidden');
+    } else {
+      sessionStorage.setItem('loaderShown', '1');
+      const el = document.getElementById('loaderBrand')!;
+      const renderLetters = () => {
+        el.innerHTML = '';
+        [...brand].forEach((ch, i) => {
+          const span = document.createElement('span');
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+          span.style.animationDelay = (i * 0.05) + 's';
+          el.appendChild(span);
+        });
+      };
+      renderLetters();
+      const cycle = setInterval(renderLetters, 1500);
+      setTimeout(() => {
+        clearInterval(cycle);
+        loader.classList.add('hidden');
+      }, 3000);
+    }
+  }
+
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  if (cursor) {
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .portfolio-item, .logo').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+    });
+  }
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>

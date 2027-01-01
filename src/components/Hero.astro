@@ -1,0 +1,28 @@
+---
+import { getTranslations } from '../i18n/ui';
+import site from '../data/site.json';
+
+interface Props { lang: string; }
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+<section class="hero">
+  <div class="hero-label">{t.hero.label}</div>
+  <h1>
+    {t.hero.line1}<br>
+    <em>{t.hero.em}</em> {t.hero.line2}<br>
+    <span class="outline">{t.hero.outline}</span>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">{t.hero.tagline}</p>
+    <button class="hero-cta" type="button" id="heroCta">
+      {t.hero.cta} →
+    </button>
+  </div>
+</section>
+
+<script>
+  document.getElementById('heroCta')?.addEventListener('click', () => {
+    document.getElementById('openPortfolio')?.dispatchEvent(new Event('click'));
+  });
+</script>

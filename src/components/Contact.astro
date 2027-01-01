@@ -1,0 +1,24 @@
+---
+import { getTranslations } from '../i18n/ui';
+import site from '../data/site.json';
+
+interface Props { lang: string; }
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const visibleSocials = site.socials.filter(s => s.visible && s.url.trim());
+const emailSocial = site.socials.find(s => s.key === 'email' && s.visible && s.url);
+const email = emailSocial ? emailSocial.url.replace(/^mailto:/, '') : 'hello@yourname.com';
+---
+<section class="contact" id="contact">
+  <div class="section-label" style="justify-content:center;">{t.contact.label}</div>
+  <h2>{t.contact.title} <em>{t.contact.titleEm}</em> {t.contact.titleAfter}</h2>
+  <a href={`mailto:${email}`} class="contact-email">{email}</a>
+  {visibleSocials.length > 0 && (
+    <div class="socials">
+      {visibleSocials.map(s => {
+        const href = s.key === 'email' && !s.url.startsWith('mailto:') ? `mailto:${s.url}` : s.url;
+        return <a href={href} target="_blank" rel="noopener"><span>{s.icon}</span> {s.label}</a>;
+      })}
+    </div>
+  )}
+</section>

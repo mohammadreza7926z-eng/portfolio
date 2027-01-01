@@ -1,0 +1,74 @@
+---
+import { getTranslations } from '../i18n/ui';
+import site from '../data/site.json';
+
+interface Props { lang: string; }
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const repo = site.admin.githubRepo;
+const pagesUrl = site.admin.pagesCmsUrl;
+---
+<div class="modal" id="passwordModal">
+  <div class="modal-box">
+    <h3>{t.admin.title}</h3>
+    <p>{t.admin.subtitle}</p>
+    <input type="password" id="passwordInput" placeholder="Password" autocomplete="off" />
+    <div class="modal-error" id="passwordError"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" type="button" id="enterPassword">{t.admin.enter}</button>
+      <button class="btn btn-ghost" type="button" id="cancelPassword">{t.admin.cancel}</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="adminModal">
+  <div class="modal-box">
+    <h3>{t.admin.howToEdit}</h3>
+    <p>{t.admin.hint}</p>
+    <a class="admin-link" href={`https://github.com/${repo}/edit/main/src/data/site.json`} target="_blank" rel="noopener">
+      📝 {t.admin.editSite}
+    </a>
+    <a class="admin-link" href={`https://github.com/${repo}/tree/main/src/content/blog`} target="_blank" rel="noopener">
+      📝 {t.admin.editBlog}
+    </a>
+    <a class="admin-link" href={pagesUrl} target="_blank" rel="noopener">
+      🎨 {t.admin.openPages}
+    </a>
+    <div style="margin-top:20px;text-align:right;">
+      <button class="btn btn-ghost" type="button" id="closeAdmin">{t.admin.cancel}</button>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ password: site.admin.password }}>
+  const pwdInput = document.getElementById('passwordInput');
+  const errEl = document.getElementById('passwordError');
+  const pwdModal = document.getElementById('passwordModal');
+  const adminModal = document.getElementById('adminModal');
+
+  function checkPassword() {
+    if ((pwdInput as HTMLInputElement).value === password) {
+      pwdModal?.classList.remove('active');
+      adminModal?.classList.add('active');
+    } else {
+      if (errEl) errEl.textContent = '❌ Wrong password';
+      (pwdInput as HTMLInputElement).value = '';
+    }
+  }
+
+  document.getElementById('enterPassword')?.addEventListener('click', checkPassword);
+  document.getElementById('cancelPassword')?.addEventListener('click', () => pwdModal?.classList.remove('active'));
+  document.getElementById('closeAdmin')?.addEventListener('click', () => adminModal?.classList.remove('active'));
+  pwdInput?.addEventListener('keydown', (e) => {
+    if ((e as KeyboardEvent).key === 'Enter') checkPassword();
+  });
+
+  // Escape closes all modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      pwdModal?.classList.remove('active');
+      adminModal?.classList.remove('active');
+      document.getElementById('portfolioModal')?.classList.remove('active');
+    }
+  });
+</script>

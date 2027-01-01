@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import About from '../../components/About.astro';
+import Services from '../../components/Services.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import Effects from '../../components/Effects.astro';
+import PortfolioModal from '../../components/PortfolioModal.astro';
+import AdminModal from '../../components/AdminModal.astro';
+import site from '../../data/site.json';
+import { languages } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+---
+
+<BaseLayout lang={lang} title={`${site.brand.name} — Portfolio`}>
+  <div data-brand={site.brand.logoText} style={`--accent: ${site.brand.accent}`}>
+    <Effects />
+    <Header lang={lang} />
+    <Hero lang={lang} />
+    <div class="marquee">
+      <div class="marquee-track">
+        {Array(4).fill(0).map(() => (
+          <>
+            <span>{site.brand.name}</span>
+            <span>Architecture</span>
+            <span>Design</span>
+            <span>Studio</span>
+          </>
+        ))}
+      </div>
+    </div>
+    <About lang={lang} />
+    <Services lang={lang} />
+    <Contact lang={lang} />
+    <Footer lang={lang} />
+    <PortfolioModal lang={lang} />
+    <AdminModal lang={lang} />
+  </div>
+</BaseLayout>

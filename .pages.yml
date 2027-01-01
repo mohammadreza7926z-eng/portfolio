@@ -1,0 +1,40 @@
+media:
+  input: public
+  output: /
+
+content:
+  - name: blog_en
+    label: "Blog (English)"
+    type: collection
+    path: src/content/blog/en
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: pubDate
+        type: date
+      - name: heroImage
+        type: image
+      - name: author
+        type: string
+      - name: body
+        type: rich-text
+
+  - name: blog_fa
+    label: "Blog (فارسی)"
+    type: collection
+    path: src/content/blog/fa
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: pubDate
+        type: date
+      - name: heroImage
+        type: image
+      - name: author
+        type: string
+      - name: body
+        type: rich-text

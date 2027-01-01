@@ -1,0 +1,20 @@
+---
+import { getTranslations } from '../i18n/ui';
+
+interface Props { lang: string; }
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+<section id="services">
+  <div class="section-label">{t.services.label}</div>
+  <h2>{t.services.title} <em>{t.services.titleEm}</em></h2>
+  <div class="services-list">
+    {t.services.items.map((item, i) => (
+      <div class="service-item">
+        <div class="service-num">0{i + 1}</div>
+        <div class="service-name">{item.name}</div>
+        <div class="service-desc">{item.desc}</div>
+      </div>
+    ))}
+  </div>
+</section>

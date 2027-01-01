@@ -1,0 +1,33 @@
+---
+import { getTranslations } from '../i18n/ui';
+import site from '../data/site.json';
+
+interface Props { lang: string; }
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const activeStats = site.stats.filter(s => s.active);
+---
+<section id="about">
+  <div class="section-label">{t.about.label}</div>
+  <h2>{t.about.title} <em>{t.about.titleEm}</em></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>{t.about.p1}</p>
+      <p>{t.about.p2}</p>
+      {site.cv.available && (
+        <div class="cv-block">
+          <a class="cv-btn" href={`/cv/${site.cv.file}`} target="_blank">{t.about.cvView}</a>
+          <a class="cv-btn ghost" href={`/cv/${site.cv.file}`} download>{t.about.cvDownload}</a>
+        </div>
+      )}
+    </div>
+    <div class="stats">
+      {activeStats.map(s => (
+        <div>
+          <div class="stat-number">{s.num}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

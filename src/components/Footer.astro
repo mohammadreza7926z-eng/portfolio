@@ -1,0 +1,13 @@
+---
+import site from '../data/site.json';
+import { getTranslations } from '../i18n/ui';
+
+interface Props { lang: string; }
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const year = new Date().getFullYear();
+---
+<footer>
+  <div>© {year} {site.brand.name}</div>
+  <div>{t.footer.built}</div>
+</footer>

@@ -1,0 +1,46 @@
+---
+import { getTranslations } from '../i18n/ui';
+import site from '../data/site.json';
+
+interface Props { lang: string; }
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+<header id="header">
+  <div class="logo" id="logo">
+    {site.brand.logoImage ? (
+      <img src={site.brand.logoImage} alt="logo" />
+    ) : (
+      <>{site.brand.logoText}<sup>©</sup></>
+    )}
+  </div>
+  <nav class="nav-links">
+    <button type="button" id="openPortfolio">{t.nav.portfolio}</button>
+    <a href={`/${lang}/#about`}>{t.nav.about}</a>
+    <a href={`/${lang}/#services`}>{t.nav.services}</a>
+    <a href={`/${lang}/#contact`}>{t.nav.contact}</a>
+    <a href={`/${lang}/blog/`}>{t.nav.blog}</a>
+  </nav>
+</header>
+
+<script>
+  // Header scroll
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header?.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Triple-click logo → admin
+  let clickCount = 0;
+  let timer: number;
+  document.getElementById('logo')?.addEventListener('click', () => {
+    clickCount++;
+    window.clearTimeout(timer);
+    if (clickCount >= 3) {
+      clickCount = 0;
+      document.getElementById('passwordModal')?.classList.add('active');
+      return;
+    }
+    timer = window.setTimeout(() => { clickCount = 0; }, 600);
+  });
+</script>

@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Effects from '../../../components/Effects.astro';
+import PortfolioModal from '../../../components/PortfolioModal.astro';
+import AdminModal from '../../../components/AdminModal.astro';
+import site from '../../../data/site.json';
+import { getTranslations } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => {
+    const [lang, ...slugParts] = post.slug.split('/');
+    const slug = slugParts.join('/');
+    return {
+      params: { lang, slug },
+      props: { post },
+    };
+  });
+}
+
+const { lang } = Astro.params;
+const { post } = Astro.props;
+const t = getTranslations(lang);
+const { Content } = await post.render();
+---
+
+<BaseLayout lang={lang} title={`${post.data.title} — ${site.brand.name}`}>
+  <div data-brand={site.brand.logoText} style={`--accent: ${site.brand.accent}`}>
+    <Effects />
+    <Header lang={lang} />
+    <article class="blog-post">
+      <div class="meta">
+        {new Date(post.data.pubDate).toLocaleDateString()} · {t.blog.published}
+      </div>
+      <h1>{post.data.title}</h1>
+      <p class="description">{post.data.description}</p>
+      {post.data.heroImage && (
+        <div class="hero">
+          <img src={post.data.heroImage} alt={post.data.title} />
+        </div>
+      )}
+      <div class="body">
+        <Content />
+      </div>
+      {post.data.author && (
+        <div class="author">
+          {post.data.authorImage && <img src={post.data.authorImage} alt={post.data.author} />}
+          <div>
+            <div style="font-family:var(--serif);font-size:1.1rem;">{post.data.author}</div>
+          </div>
+        </div>
+      )}
+      <div style="margin-top:40px;">
+        <a href={`/${lang}/blog/`} style="color:var(--accent);font-size:0.9rem;">{t.blog.back}</a>
+      </div>
+    </article>
+    <Footer lang={lang} />
+    <PortfolioModal lang={lang} />
+    <AdminModal lang={lang} />
+  </div>
+</BaseLayout>
