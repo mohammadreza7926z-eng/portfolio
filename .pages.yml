@@ -1,3 +1,7 @@
+settings:
+  content:
+    merge: true
+
 media:
   input: public
   output: /
@@ -7,6 +11,7 @@ content:
     label: "Blog (English)"
     type: collection
     path: src/content/blog/en
+    filename: "{primary}.md"
     fields:
       - name: title
         type: string
@@ -18,6 +23,8 @@ content:
         type: image
       - name: author
         type: string
+      - name: authorImage
+        type: image
       - name: body
         type: rich-text
 
@@ -25,6 +32,7 @@ content:
     label: "Blog (فارسی)"
     type: collection
     path: src/content/blog/fa
+    filename: "{primary}.md"
     fields:
       - name: title
         type: string
@@ -36,5 +44,65 @@ content:
         type: image
       - name: author
         type: string
+      - name: authorImage
+        type: image
       - name: body
         type: rich-text
+
+  - name: site
+    label: Site content
+    type: file
+    path: src/data/site.json
+    fields:
+      - name: brand
+        type: object
+        fields:
+          - name: name
+            type: string
+          - name: logoText
+            type: string
+          - name: logoImage
+            type: image
+          - name: accent
+            type: color
+      - name: stats
+        type: object
+        list: true
+        fields:
+          - name: num
+            type: string
+          - name: label
+            type: string
+          - name: active
+            type: boolean
+      - name: socials
+        type: object
+        list: true
+        fields:
+          - name: key
+            type: string
+          - name: icon
+            type: string
+          - name: label
+            type: string
+          - name: url
+            type: string
+          - name: visible
+            type: boolean
+      - name: portfolios
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: tag
+            type: string
+          - name: file
+            type: string
+      - name: cv
+        type: object
+        fields:
+          - name: file
+            type: string
+          - name: available
+            type: boolean
