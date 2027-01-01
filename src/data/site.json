@@ -1,7 +1,7 @@
 {
   "brand": {
-    "name": "Your Name",
-    "logoText": "ARQ",
+    "name": "Mohammadreza Mehdipour",
+    "logoText": "Mehdipour",
     "logoImage": "",
     "accent": "#c9a875"
   },
@@ -11,22 +11,84 @@
     "pagesCmsUrl": "https://pagescms.org"
   },
   "stats": [
-    { "num": "3", "label": "Projects", "active": true },
-    { "num": "1", "label": "Years", "active": true },
-    { "num": "2", "label": "Clients", "active": true },
-    { "num": "0", "label": "Awards", "active": true }
+    {
+      "num": "3",
+      "label": "Projects",
+      "active": true
+    },
+    {
+      "num": "1",
+      "label": "Years",
+      "active": true
+    },
+    {
+      "num": "2",
+      "label": "Clients",
+      "active": true
+    },
+    {
+      "num": "0",
+      "label": "Awards",
+      "active": true
+    }
   ],
   "socials": [
-    { "key": "email", "icon": "✉️", "label": "Email", "url": "", "visible": false },
-    { "key": "instagram", "icon": "📷", "label": "Instagram", "url": "", "visible": false },
-    { "key": "pinterest", "icon": "📌", "label": "Pinterest", "url": "", "visible": false },
-    { "key": "linkedin", "icon": "💼", "label": "LinkedIn", "url": "", "visible": false },
-    { "key": "behance", "icon": "🎨", "label": "Behance", "url": "", "visible": false },
-    { "key": "twitter", "icon": "🐦", "label": "Twitter", "url": "", "visible": false },
-    { "key": "github", "icon": "🐙", "label": "GitHub", "url": "", "visible": false }
+    {
+      "key": "email",
+      "icon": "✉️",
+      "label": "Email",
+      "url": "",
+      "visible": false
+    },
+    {
+      "key": "instagram",
+      "icon": "📷",
+      "label": "Instagram",
+      "url": "",
+      "visible": false
+    },
+    {
+      "key": "pinterest",
+      "icon": "📌",
+      "label": "Pinterest",
+      "url": "",
+      "visible": false
+    },
+    {
+      "key": "linkedin",
+      "icon": "💼",
+      "label": "LinkedIn",
+      "url": "",
+      "visible": false
+    },
+    {
+      "key": "behance",
+      "icon": "🎨",
+      "label": "Behance",
+      "url": "",
+      "visible": false
+    },
+    {
+      "key": "twitter",
+      "icon": "🐦",
+      "label": "Twitter",
+      "url": "",
+      "visible": false
+    },
+    {
+      "key": "github",
+      "icon": "🐙",
+      "label": "GitHub",
+      "url": "",
+      "visible": false
+    }
   ],
   "portfolios": [
-    { "title": "Portfolio 2025", "tag": "Newest", "file": "portfolio-2025.pdf" }
+    {
+      "title": "Portfolio 2025",
+      "tag": "Newest",
+      "file": "portfolio-2025.pdf"
+    }
   ],
   "cv": {
     "file": "cv.pdf",
