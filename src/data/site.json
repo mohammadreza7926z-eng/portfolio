@@ -87,11 +87,11 @@
     {
       "title": "Portfolio 2025",
       "tag": "Newest",
-      "file": "portfolio-2025.pdf"
+      "file": "portfolio.pdf"
     }
   ],
   "cv": {
     "file": "cv.pdf",
-    "available": true
+    "available": false
   }
 }
