@@ -1,14 +1,14 @@
 {
+  "admin": {
+    "password": "1234",
+    "githubRepo": "yourusername/portfolio",
+    "pagesCmsUrl": "https://pagescms.org"
+  },
   "brand": {
     "name": "Mohammadreza Mehdipour",
     "logoText": "Mehdipour",
     "logoImage": "",
     "accent": "#c9a875"
-  },
-  "admin": {
-    "password": "1234",
-    "githubRepo": "yourusername/portfolio",
-    "pagesCmsUrl": "https://pagescms.org"
   },
   "stats": [
     {
@@ -92,6 +92,6 @@
   ],
   "cv": {
     "file": "cv.pdf",
-    "available": false
+    "available": true
   }
 }
