@@ -4,7 +4,7 @@ export const translations = {
     hero: {
       label: 'Architecture · Design · 2025',
       line1: 'Building', em: 'spaces', line2: 'that', outline: 'breathe.',
-      tagline: "I'm an architect crafting thoughtful, sustainable environments where light, form, and human experience meet.",
+      tagline: 'I am Mohammadreza Mehdipour, an architect exploring the relationship between light, material and everyday life.',
       cta: 'View work'
     },
     about: {
@@ -41,7 +41,7 @@ export const translations = {
     hero: {
       label: 'Arquitectura · Diseño · 2025',
       line1: 'Creando', em: 'espacios', line2: 'que', outline: 'respiran.',
-      tagline: 'Soy un arquitecto que diseña entornos reflexivos y sostenibles donde la luz, la forma y la experiencia humana se encuentran.',
+      tagline: 'Soy Mohammadreza Mehdipour, arquitecto interesado en la relación entre la luz, los materiales y la vida cotidiana.',
       cta: 'Ver trabajo'
     },
     about: {
@@ -78,7 +78,7 @@ export const translations = {
     hero: {
       label: 'عمارة · تصميم · 2025',
       line1: 'أبني', em: 'مساحات', line2: 'تتنفس', outline: 'الحياة.',
-      tagline: 'أنا معماري أصمم بيئات مدروسة ومستدامة تلتقي فيها الإضاءة والشكل والتجربة الإنسانية.',
+      tagline: 'أنا محمد رضا مهدي بور، معماري أستكشف العلاقة بين الضوء والمواد والحياة اليومية.',
       cta: 'شاهد الأعمال'
     },
     about: {
@@ -115,7 +115,7 @@ export const translations = {
     hero: {
       label: 'Mimarlık · Tasarım · 2025',
       line1: 'Nefes alan', em: 'mekanlar', line2: 'inşa', outline: 'ediyorum.',
-      tagline: 'Işık, biçim ve insan deneyiminin buluştuğu düşünceli, sürdürülebilir ortamlar tasarlayan bir mimarım.',
+      tagline: 'Ben Mohammadreza Mehdipour, ışık, malzeme ve gündelik yaşam arasındaki ilişkiyi araştıran bir mimarım.',
       cta: 'İşleri gör'
     },
     about: {
@@ -152,7 +152,7 @@ export const translations = {
     hero: {
       label: 'معماری · طراحی · ۲۰۲۵',
       line1: 'می‌سازم', em: 'فضاهایی', line2: 'که', outline: 'نفس می‌کشند.',
-      tagline: 'من معماری هستم که محیط‌های اندیشیده و پایدار طراحی می‌کنم؛ جایی که نور، فرم و تجربهٔ انسانی به هم می‌رسند.',
+      tagline: 'من محمدرضا مهدی‌پور هستم، معمار. در طراحی به پیوند نور، مصالح و زندگی روزمره توجه می‌کنم.',
       cta: 'دیدن کارها'
     },
     about: {
